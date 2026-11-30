@@ -132,3 +132,44 @@ export const CodeItSleep3D: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/* Monday: Adam builds a quiz and the monster plays it */
+export const QUIZ_DUR = 16.4;
+export const CodeItQuiz3D: React.FC = () => {
+  const { s } = useT();
+  const up = ramp(s, 3.4, 3.8, 0, 1, back);
+  const wrong = s >= 6.3 && s < 9.4, right = s >= 9.4;
+  const shake = s >= 6.3 && s < 6.8 ? Math.sin(s * 70) * 10 * (1 - ramp(s, 6.3, 6.8)) : 0;
+  const hint = ramp(s, 7.7, 7.95) * (1 - ramp(s, 9.3, 9.45));
+  const OPTS = ["10", "8", "12"];
+  return (
+    <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
+      <Fonts />
+      <Clips clips={[{ src: "quiz", from: 0, dur: 9.5, rate: 0.53 }, { src: "yay", from: 9.5, dur: 2.9, rate: 1 }]} />
+      <Shade />
+      <Say a={0.15} b={1.9} size={78}>Adam built<br />a quiz today!</Say>
+      <Say a={2.05} b={3.3} size={78}>Guess who's<br />playing?</Say>
+      <Say a={4.4} b={5.6} size={74}>What does<br />this print?</Say>
+      <Say a={5.8} b={7.05} who="MONSTER" size={120}>Ten?</Say>
+      <Say a={7.15} b={7.65} size={110}>Nope!</Say>
+      <Say a={7.7} b={9.3} size={70}>Python multiplies<br />first.</Say>
+      <Say a={9.5} b={11.8} size={120}>Eight! Yes!</Say>
+      {s >= 3.4 && s < 12.0 ? (
+        <div style={{ position: "absolute", left: 50, right: 50, top: 1270, padding: "26px 34px 34px", borderRadius: 40, background: INK, border: "5px solid rgba(255,255,255,0.25)", transform: `translateY(${(1 - up) * 800}px) translateX(${shake}px)` }}>
+          <div style={{ fontFamily: N, fontWeight: 900, fontSize: 26, letterSpacing: 5, color: YELLOW }}>ADAM'S QUIZ · QUESTION 1</div>
+          <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 58, color: "#fff", marginTop: 8, whiteSpace: "pre" }}>print(2 + <span style={{ color: hint > 0 ? "#7ee787" : "#fff", background: `rgba(126,231,135,${hint * 0.22})`, borderRadius: 10, padding: "0 6px" }}>3 * 2</span>)</div>
+          <div style={{ display: "flex", gap: 20, marginTop: 26 }}>
+            {OPTS.map((o, k) => {
+              const p = ramp(s, 4.5 + k * 0.12, 4.75 + k * 0.12, 0, 1, back);
+              const bad = k === 0 && wrong, good = k === 1 && right;
+              return <div key={o} style={{ flex: 1, height: 130, borderRadius: 28, background: good ? "#7ee787" : bad ? "#ff6b6b" : "#fff", border: `7px solid ${good ? "#2c8a3b" : bad ? "#b02a2a" : "#000"}`, fontFamily: B, fontWeight: 800, fontSize: 76, color: INK, display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${p * (good ? 1 + 0.08 * Math.max(0, Math.sin((s - 9.4) * 9)) * (1 - ramp(s, 9.4, 10.4)) : 1)})`, opacity: k === 0 && right ? 0.45 : 1 }}>{o}{good ? " ✓" : bad ? " ✕" : ""}</div>;
+            })}
+          </div>
+        </div>
+      ) : null}
+      <EndCard at={12.0} second={13.8} />
+      <Label />
+      <Vo file="mon-quiz.mp3" lines={[[0, 1.74, 0.15], [2.08, 3.33, 2.05], [3.83, 4.59, 3.5], [5.0, 6.11, 4.4], [6.51, 7.78, 5.8], [8.05, 8.52, 7.15], [8.97, 10.53, 7.7], [10.95, 13.31, 9.5], [13.66, 15.11, 12.2], [15.47, 16.9, 13.8]]} />
+    </AbsoluteFill>
+  );
+};

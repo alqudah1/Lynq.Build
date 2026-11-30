@@ -1,3 +1,4 @@
+import { LynqForm } from "./LynqForm";
 import { LynqDetail, LynqSixWeeks } from "./LynqWeekend";
 import { CodeItRunButton } from "./CodeItRunButton";
 import { LynqLine7 } from "./LynqLine7";
@@ -243,5 +244,11 @@ export const LynqSixWeeksVO: React.FC = () => (
   <AbsoluteFill>
     <LynqSixWeeks />
     <Cut file="wk-reno.mp3" lines={[[0, 2.42, 0.1], [2.87, 4.63, 2.6], [4.86, 5.61, 4.7], [5.88, 6.52, 5.5], [6.72, 9.01, 6.3], [9.21, 11.39, 9.15], [11.65, 12.61, 11.6], [12.84, 14.03, 12.85]]} />
+  </AbsoluteFill>
+);
+export const LynqFormVO: React.FC = () => (
+  <AbsoluteFill>
+    <LynqForm />
+    <Cut file="mon-form.mp3" lines={[[0, 1.33, 0.15], [1.82, 2.91, 1.7], [3.25, 4.35, 3.0], [4.89, 5.64, 4.5], [6.03, 6.56, 5.5], [7.05, 7.31, 6.6], [7.86, 9.28, 7.6], [9.55, 10.6, 9.2]]} />
   </AbsoluteFill>
 );
