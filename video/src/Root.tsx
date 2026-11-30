@@ -38,6 +38,8 @@ import { LynqDeskPicMenu, LynqPicDish } from "./LynqDeskPic";
 import { LynqNeon } from "./LynqNeon";
 import { LynqElevenPmVO, CodeItTabletVO, LynqSketchVO, CodeItMoonVO, LynqNotesVO, LynqOfferVO, CodeItDay1VO, LynqOffer2VO, LynqNeonVO, LynqBuiltVO, CodeItEp1VO, LynqDeskSitesVO, CodeItMonsterVO, LynqNinePmVO, CodeItFixVO, LynqDeskMenuVO, LynqPdfSpinVO, LynqLine7VO, CodeItRunButtonVO, LynqDetailVO, LynqSixWeeksVO, LynqFormVO } from "./Voiced";
 import { LynqNotes } from "./LynqNotes";
+import { LynqGoogle, LynqMissed, LynqQuote, LynqReviews, LynqPhone, LynqLink, LynqSpeed, yoDur } from "./LynqWeek2";
+import { CodeItRoar, CodeItQ2, CodeItMom, CodeItBug, CodeItSchool, CodeItScore, CodeItSleep2, w2dur } from "./CodeIt3DWeek";
 import { CodeItDinner, CodeItLessons, CodeItQuiz, CodeItTablet, CodeItToys, CodeItMoon, CodeItDay1, CodeItFridge } from "./CodeItReels";
 import { CLIENT_COVERS, ClientCover, HL2, HlCover2 } from "./LynqHighlights";
 import { LynqMoneyAr } from "./PhoneStoryAr";
@@ -113,6 +115,20 @@ export const Root: React.FC = () => (
     {C("lynq-sixweeks-vo", LynqSixWeeksVO, 14.4)}
     {C("lynq-form-vo", LynqFormVO, 12.8)}
     {C("codeit-quiz3d", CodeItQuiz3D, 16.4)}
+    {C("w2-lynq-google", LynqGoogle, yoDur("google"))}
+    {C("w2-lynq-missed", LynqMissed, yoDur("missed"))}
+    {C("w2-lynq-quote", LynqQuote, yoDur("quote"))}
+    {C("w2-lynq-reviews", LynqReviews, yoDur("reviews"))}
+    {C("w2-lynq-phone", LynqPhone, yoDur("phone"))}
+    {C("w2-lynq-link", LynqLink, yoDur("link"))}
+    {C("w2-lynq-speed", LynqSpeed, yoDur("speed"))}
+    {C("w2-codeit-roar", CodeItRoar, w2dur("roar"))}
+    {C("w2-codeit-q2", CodeItQ2, w2dur("q2"))}
+    {C("w2-codeit-mom", CodeItMom, w2dur("mom"))}
+    {C("w2-codeit-bug", CodeItBug, w2dur("bug"))}
+    {C("w2-codeit-school", CodeItSchool, w2dur("school"))}
+    {C("w2-codeit-score", CodeItScore, w2dur("score"))}
+    {C("w2-codeit-sleep", CodeItSleep2, w2dur("sleep2", 2.6))}
     <Composition id="codeit-pic-loose" component={PostMonsterLoose} durationInFrames={1} fps={30} width={1080} height={1350} />
     <Composition id="lynq-pic-dish" component={LynqPicDish} durationInFrames={1} fps={30} width={1080} height={1350} />
     <Composition id="lynq-pic-menu" component={LynqDeskPicMenu} durationInFrames={1} fps={30} width={1080} height={1350} />
