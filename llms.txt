@@ -18,6 +18,13 @@
 - Agentic AI workflows: custom agents that take multi-step action, such as qualifying a lead and drafting a checked follow-up.
 - AI video and reels: short brand films, story ads and reels made with AI video for Instagram, TikTok and YouTube Shorts.
 
+## Service pages with common questions
+
+- [Website design for small businesses](https://lynq.build/website-design): planning, copy, design and build of fast, mobile-first sites.
+- [Online booking systems](https://lynq.build/booking-systems): a booking calendar on the business's own site with confirmations and reminders.
+- [CRM and automation](https://lynq.build/crm-automation): every lead in one place, automatic follow-up, review requests and reports.
+- [AI receptionist](https://lynq.build/ai-receptionist): an assistant trained on the business's own information that answers common questions, texts back missed calls with a booking link and hands off to staff.
+
 ## Work
 
 - [Portfolio](https://lynq.build/portfolio)
