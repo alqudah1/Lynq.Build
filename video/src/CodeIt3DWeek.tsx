@@ -176,11 +176,11 @@ export const CodeItQuiz3D: React.FC = () => {
 
 /* ---------- Week of Dec 1: timed from the voice track (week2.json), audio plays uncut ---------- */
 // eslint-disable-next-line @typescript-eslint/no-var-requires
-const W2: Record<string, { dur: number; at: number[]; end: number[]; lines: string[] }> = require("./week2.json");
+const W2: Record<string, { at: number[]; end: number[] }> = { ...require("./week2.json"), ...Object.fromEntries(Object.entries(require("./week3.json").codeit).map(([k, v]) => [k + "3", v])) };
 const T0 = 0.3;
 export const w2dur = (id: string, tail = 1.9) => Math.round((W2[id].end[W2[id].end.length - 1] + T0 + tail) * 10) / 10;
 const useW = (id: string) => { const w = W2[id]; return { A: w.at.map((x) => x + T0), E: w.end.map((x) => x + T0), n: w.at.length }; };
-const Track: React.FC<{ id: string }> = ({ id }) => { const { fps } = useVideoConfig(); return <Sequence from={Math.round(T0 * fps)} layout="none"><Audio src={staticFile(`vo/w2-${id}.mp3`)} /></Sequence>; };
+const Track: React.FC<{ id: string }> = ({ id }) => { const { fps } = useVideoConfig(); return <Sequence from={Math.round(T0 * fps)} layout="none"><Audio src={staticFile(id.endsWith("3") ? `vo/w3-${id.slice(0, -1)}.mp3` : `vo/w2-${id}.mp3`)} /></Sequence>; };
 const two = (id: string, a: string, b: string, cut: number, end: number): Clip[] => [{ src: a, from: 0, dur: cut, rate: Math.min(1, 4.9 / cut) }, { src: b, from: cut, dur: end - cut + 0.5, rate: Math.min(1, 4.9 / (end - cut + 0.5)) }];
 const Box: React.FC<{ at: number; until: number; title: string; shake?: number; children: React.ReactNode }> = ({ at, until, title, shake = 0, children }) => {
   const { s } = useT();
@@ -217,7 +217,7 @@ const Story: React.FC<{ id: string; clips: Clip[]; says: (string | null)[]; who?
       <Fonts />
       <Clips clips={clips} />
       <Shade />
-      {says.map((t, i) => t && i < n - 2 ? <Say key={i} a={A[i]} b={Math.min(E[i] + 0.25, A[i + 1] - 0.05)} who={who[i] ?? "PIP"} size={t.length > 26 ? 66 : t.length > 14 ? 78 : 112}><span style={{ whiteSpace: "pre-line" }}>{t}</span></Say> : null)}
+      {says.map((t, i) => t && i < n - 2 ? <Say key={i} a={i === 0 && id.endsWith("3") ? -1 : A[i]} b={Math.min(E[i] + 0.25, A[i + 1] - 0.05)} who={who[i] ?? "PIP"} size={t.length > 26 ? 66 : t.length > 14 ? 78 : 112}><span style={{ whiteSpace: "pre-line" }}>{t}</span></Say> : null)}
       {children}
       <EndCard at={A[n - 2] - 0.15} second={A[n - 1]} />
       <Label />
@@ -309,6 +309,71 @@ export const CodeItSleep2: React.FC = () => {
       </div>
       <Label />
       <Track id="sleep2" />
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- Dec 3 to 7 recut: the code is on screen from the first frame and Pip opens with a question ---------- */
+export const CodeItBug3: React.FC = () => {
+  const { A, n } = useW("bug3"); const { s } = useT();
+  const seen = s >= A[1], fixed = s >= A[3] + 0.6, ok = s >= A[4];
+  return (
+    <Story id="bug3" clips={two("bug3", "type", "yay", A[4], A[n - 2])} says={["Can you spot\nthe bug?", "Adam's quiz\njust broke!", "One equals sign\nmeans set.", "Two means\ncheck.", "Fixed it!"]}>
+      <Box at={-1} until={A[n - 2] - 0.15} title="LINE 2 · SPOT THE BUG">
+        <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 60, color: "#fff", marginTop: 8, whiteSpace: "pre" }}>if answer <span style={{ color: ok ? "#7ee787" : seen ? "#ff6b6b" : "#fff", background: ok ? "rgba(126,231,135,0.2)" : seen ? "rgba(255,107,107,0.2)" : "transparent", borderRadius: 10, padding: "0 8px" }}>{fixed ? "==" : "="}</span> 8:</div>
+        <div style={{ fontFamily: N, fontWeight: 900, fontSize: 34, color: ok ? "#7ee787" : seen ? "#ff8f8f" : YELLOW, marginTop: 16 }}>{ok ? "✓ The quiz works again" : fixed ? "== checks if they match" : seen ? "✕ SyntaxError: invalid syntax" : "Something here is wrong. See it?"}</div>
+      </Box>
+    </Story>
+  );
+};
+export const CodeItSchool3: React.FC = () => {
+  const { A, n } = useW("school3"); const { s } = useT();
+  return (
+    <Story id="school3" clips={two("school3", "s-look", "s-laugh", A[4], A[n - 2])} says={["What does\nthis print?", "Adam took it\nto school.", "Mr. Sam\nsaid ten.", "Nope! Quotes\nmake it text.", "Five five! Even the\nteacher missed it!"]}>
+      {s < A[4] ? <div style={{ position: "absolute", left: 528 - 44, top: 1274 - 44, width: 88, height: 88, borderRadius: 44, background: YELLOW, border: `5px solid ${INK}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 50, color: CORAL, transform: "rotate(-8deg)" }}>★</div> : null}
+      <Quiz at={-1} until={A[n - 2] - 0.15} title="ADAM'S QUIZ · QUESTION 3" pre={'print("5" '} hot="+" post={' "5")'} opts={["10", "55", "25"]} bad={0} good={1} wrongAt={A[2] + 1.1} hintAt={A[3] + 0.85} rightAt={A[4]} />
+    </Story>
+  );
+};
+export const CodeItScore3: React.FC = () => {
+  const { A, n } = useW("score3"); const { s } = useT();
+  const sc = Math.round(ramp(s, A[3], A[3] + 1.4, 0, 10, (x) => x));
+  return (
+    <Story id="score3" clips={two("score3", "sc-type", "sc-trophy", A[3], A[n - 2])} says={["What does this\none line do?", "Adam added\na score!", "Plus one for every\nright answer.", "Ten out of ten!", "Now it wants\na trophy."]}>
+      <Box at={-1} until={A[n - 2] - 0.15} title="ONE NEW LINE IN ADAM'S QUIZ">
+        <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 56, color: "#fff", marginTop: 8, whiteSpace: "pre" }}>score = score <span style={{ color: s >= A[2] ? "#7ee787" : "#fff" }}>+ 1</span></div>
+        <div style={{ display: "flex", alignItems: "center", gap: 24, marginTop: 20, opacity: ramp(s, A[1], A[1] + 0.3) }}>
+          <div style={{ fontFamily: N, fontWeight: 900, fontSize: 34, letterSpacing: 4, color: "rgba(255,255,255,0.7)" }}>SCORE</div>
+          <div style={{ padding: "4px 34px", borderRadius: 24, background: sc >= 10 ? YELLOW : "#fff", border: "7px solid #000", fontFamily: B, fontWeight: 800, fontSize: 84, color: INK, transform: `scale(${sc >= 10 ? 1 + 0.08 * Math.max(0, Math.sin((s - A[3]) * 9)) : 1})` }}>{sc} / 10</div>
+        </div>
+      </Box>
+    </Story>
+  );
+};
+export const CodeItSleep3b: React.FC = () => {
+  const { A } = useW("sleep3"); const { s } = useT();
+  const L = ["Shh. Guess what he's dreaming about.", "A quiz. A bug. A fix.", "And one very proud mom."];
+  const q = ramp(s, A[3] - 0.2, A[3] + 0.2);
+  const zs = "z".repeat(Math.min(3, 1 + Math.floor(s / 0.8)));
+  return (
+    <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
+      <Fonts />
+      <Clips clips={[{ src: "sleep", from: 0, dur: w2dur("sleep3", 2.6), rate: 0.34 }]} />
+      <Shade />
+      {L.map((t, i) => s < A[i + 1] && (i === 0 || s >= A[i]) ? <div key={t} style={{ position: "absolute", left: 60, right: 60, top: 230, textAlign: "center", fontFamily: B, fontWeight: 800, fontSize: 84, lineHeight: 1.02, color: "#fff", textShadow: "0 6px 30px rgba(0,0,0,0.75)", opacity: (i === 0 ? 1 : ramp(s, A[i], A[i] + 0.25)) * (1 - ramp(s, A[i + 1] - 0.2, A[i + 1])) }}>{t}</div> : null)}
+      {s < A[1] ? (
+        <div style={{ position: "absolute", left: 150, right: 150, top: 520, padding: "24px 34px 30px", borderRadius: 40, background: INK, border: "5px solid rgba(255,255,255,0.25)", textAlign: "center", opacity: 1 - ramp(s, A[1] - 0.25, A[1]), transform: `translateY(${Math.sin(s * 2) * 8}px)` }}>
+          <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 54, color: "#fff", whiteSpace: "pre" }}>print("z" <span style={{ color: "#7ee787" }}>* 3</span>)</div>
+          <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 60, color: YELLOW, marginTop: 6 }}>{zs}</div>
+        </div>
+      ) : null}
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 760, background: "linear-gradient(0deg, rgba(10,10,20,0.9), transparent)", opacity: q }} />
+      <div style={{ position: "absolute", left: 50, right: 50, top: 1300, textAlign: "center", opacity: q, transform: `translateY(${(1 - q) * 30}px)` }}>
+        <div style={{ fontFamily: B, fontWeight: 800, fontSize: 88, lineHeight: 1.0, color: "#fff" }}>What should the next<br /><span style={{ color: YELLOW }}>question be?</span></div>
+        <div style={{ fontFamily: N, fontWeight: 900, fontSize: 34, color: "#fff", marginTop: 40, opacity: ramp(s, A[4], A[4] + 0.3) }}>Tell us in the comments · codeitlearn.com</div>
+      </div>
+      <Label />
+      <Track id="sleep3" />
     </AbsoluteFill>
   );
 };

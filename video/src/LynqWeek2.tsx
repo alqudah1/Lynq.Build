@@ -12,7 +12,10 @@ const T0 = 0.3;
 const LI = "#C7FF3D", IL = "'Inter Light'", IS = "'Inter SemiBold'";
 const out = (x: number) => 1 - Math.pow(1 - x, 3);
 const back = (x: number) => 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2);
-export const yoDur = (id: string) => Math.round((W2[id].end[7] + T0 + 2.7) * 10) / 10;
+// Dec 3 to 7 recut: each reel opens on the lost customer, then "This is yours." (week3.json).
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const W3: Record<string, { at: number[]; end: number[]; lines: string[]; mid: number }> = require("./week3.json").lynq;
+export const yoDur = (id: string, v3 = false) => Math.round(((v3 ? W3 : W2)[id].end[7] + T0 + 2.7) * 10) / 10;
 type V = React.FC<{ s: number; a: number; b: number; c: number }>; // a,b,c = starts of the three lines in this half
 
 const Cap: React.FC<{ a: number; b: number; dark?: boolean; size?: number; children: React.ReactNode }> = ({ a, b, dark, size = 88, children }) => {
@@ -26,15 +29,26 @@ const Cap: React.FC<{ a: number; b: number; dark?: boolean; size?: number; child
 };
 const fit = (t: string) => (t.length > 26 ? 70 : t.length > 18 ? 84 : 110);
 
-const YO: React.FC<{ id: string; word: string; Yours: V; Ours: V }> = ({ id, word, Yours, Ours }) => {
+const YO: React.FC<{ id: string; word: string; Yours: V; Ours: V; hook?: { hot: string; tag: string } }> = ({ id, word, Yours, Ours, hook }) => {
   const { s } = useT();
   const { fps } = useVideoConfig();
-  const w = W2[id], A = w.at.map((x) => x + T0), L = w.lines, endAt = w.end[7] + T0;
-  const ours = s >= A[3], close = s >= A[6], cta = endAt + 0.35;
+  const w = hook ? W3[id] : W2[id], A = w.at.map((x) => x + T0), L = w.lines, endAt = w.end[7] + T0;
+  const open = !!hook && s < A[1], ours = s >= A[3], close = s >= A[6], cta = endAt + 0.35, dark = ours || open;
+  const ya = hook ? A[1] : A[0], yb = hook ? W3[id].mid + T0 : A[1];
+  const rest = hook ? L[0].replace(hook.hot, "").trim() : "";
   return (
-    <AbsoluteFill style={{ background: ours ? "#07090c" : "#eceef1", overflow: "hidden" }}>
+    <AbsoluteFill style={{ background: dark ? "#07090c" : "#eceef1", overflow: "hidden" }}>
       <Fonts />
-      {!ours ? <AbsoluteFill><Yours s={s} a={A[0]} b={A[1]} c={A[2]} /><Cap a={A[0]} b={A[1]} size={fit(L[0])}>{L[0]}</Cap><Cap a={A[1]} b={A[2]} dark size={fit(L[1])}>{L[1]}</Cap><Cap a={A[2]} b={A[3]} dark size={fit(L[2])}>{L[2]}</Cap></AbsoluteFill> : null}
+      {open && hook ? (
+        <AbsoluteFill>
+          <div style={{ position: "absolute", left: 70, top: 300, display: "inline-flex", alignItems: "center", gap: 18, padding: "16px 30px", borderRadius: 50, background: "rgba(255,80,70,0.14)", border: "3px solid #ff5046", fontFamily: IS, fontSize: 36, color: "#ff7a70" }}><span style={{ width: 22, height: 22, borderRadius: 11, background: "#ff5046", opacity: 0.55 + 0.45 * Math.sin(s * 9) }} />{hook.tag}</div>
+          <div style={{ position: "absolute", left: 70, right: 60, top: 440, fontFamily: IS, fontSize: 148, lineHeight: 0.98, letterSpacing: -7, color: "#fff", transform: `scale(${ramp(s, 0, 0.35, 1.08, 1, out)})`, transformOrigin: "left top" }}>
+            {L[0].startsWith(hook.hot) ? <><span style={{ color: LI, whiteSpace: "nowrap" }}>{hook.hot}</span> {rest}</> : <>{rest} <span style={{ color: LI, whiteSpace: "nowrap" }}>{hook.hot}</span></>}
+          </div>
+          <div style={{ position: "absolute", left: 70, top: 1480, fontFamily: IL, fontSize: 46, color: "rgba(255,255,255,0.6)", opacity: ramp(s, 0.9, 1.2) }}>Here is why. ↓</div>
+        </AbsoluteFill>
+      ) : null}
+      {!ours && !open ? <AbsoluteFill><Yours s={s} a={ya} b={yb} c={A[2]} />{hook ? <><Cap a={ya} b={yb} size={120}>This is yours.</Cap><Cap a={yb} b={A[2]} dark size={fit(L[1].replace("This is yours. ", ""))}>{L[1].replace("This is yours. ", "")}</Cap></> : <><Cap a={A[0]} b={A[1]} size={fit(L[0])}>{L[0]}</Cap><Cap a={A[1]} b={A[2]} dark size={fit(L[1])}>{L[1]}</Cap></>}<Cap a={A[2]} b={A[3]} dark size={fit(L[2])}>{L[2]}</Cap></AbsoluteFill> : null}
       {ours && !close ? <AbsoluteFill><Ours s={s} a={A[3]} b={A[4]} c={A[5]} /><Cap a={A[3]} b={A[4]} size={130}>This is ours.</Cap><Cap a={A[4]} b={A[5]} dark size={fit(L[4])}>{L[4]}</Cap><Cap a={A[5]} b={A[6]} size={fit(L[5])}>{L[5]}</Cap></AbsoluteFill> : null}
       {close ? (
         <AbsoluteFill>
@@ -48,9 +62,9 @@ const YO: React.FC<{ id: string; word: string; Yours: V; Ours: V }> = ({ id, wor
           </div>
         </AbsoluteFill>
       ) : null}
-      <div style={{ position: "absolute", left: 60, top: 84, fontFamily: IS, fontSize: 26, letterSpacing: 10, color: ours ? "#fff" : "#111" }}>LYNQ</div>
-      <div style={{ position: "absolute", left: 0, right: 0, bottom: 44, textAlign: "center", fontFamily: IS, fontSize: 20, letterSpacing: 4, color: ours ? "rgba(255,255,255,0.5)" : "rgba(30,30,40,0.55)" }}>CONCEPT · MADE-UP COMPANY · AI VOICE</div>
-      <Sequence from={Math.round(T0 * fps)} layout="none"><Audio src={staticFile(`vo/w2-${id}.mp3`)} /></Sequence>
+      <div style={{ position: "absolute", left: 60, top: 84, fontFamily: IS, fontSize: 26, letterSpacing: 10, color: dark ? "#fff" : "#111" }}>LYNQ</div>
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 44, textAlign: "center", fontFamily: IS, fontSize: 20, letterSpacing: 4, color: dark ? "rgba(255,255,255,0.5)" : "rgba(30,30,40,0.55)" }}>CONCEPT · MADE-UP COMPANY · AI VOICE</div>
+      <Sequence from={Math.round(T0 * fps)} layout="none"><Audio src={staticFile(hook ? `vo/w3-${id}.mp3` : `vo/w2-${id}.mp3`)} /></Sequence>
     </AbsoluteFill>
   );
 };
@@ -273,3 +287,10 @@ const SpeedO: V = ({ s, a, b, c }) => (
   </div>
 );
 export const LynqSpeed: React.FC = () => <YO id="speed" word="FAST" Yours={SpeedY} Ours={SpeedO} />;
+
+/* Dec 3 to 7 recut: same reels, opening on the lost customer */
+export const LynqQuote3: React.FC = () => <YO id="quote" word="PRICE" Yours={QuoteY} Ours={QuoteO} hook={{ hot: "at 9 PM.", tag: "Visitor left your pricing page" }} />;
+export const LynqReviews3: React.FC = () => <YO id="reviews" word="REVIEWS" Yours={ReviewsY} Ours={ReviewsO} hook={{ hot: "two years old.", tag: "They checked your reviews first" }} />;
+export const LynqPhone3: React.FC = () => <YO id="phone" word="MOBILE" Yours={PhoneY} Ours={PhoneO} hook={{ hot: "on his phone.", tag: "Visitor left after 8 seconds" }} />;
+export const LynqLink3: React.FC = () => <YO id="link" word="LINK" Yours={LinkY} Ours={LinkO} hook={{ hot: "to book a table.", tag: "No booking made" }} />;
+export const LynqSpeed3: React.FC = () => <YO id="speed" word="FAST" Yours={SpeedY} Ours={SpeedO} hook={{ hot: "You lost him", tag: "Visitor left before the page loaded" }} />;
