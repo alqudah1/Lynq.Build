@@ -7,6 +7,30 @@
     <lastmod>2026-07-30</lastmod>
   </url>
   <url>
+    <loc>https://lynq.build/website-design</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://lynq.build/booking-systems</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://lynq.build/crm-automation</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://lynq.build/ai-receptionist</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
     <loc>https://lynq.build/portfolio</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -54,8 +78,6 @@
     <priority>0.5</priority>
     <lastmod>2026-07-28</lastmod>
   </url>
-  <url><loc>https://lynq.build/fix</loc></url>
-  <url><loc>https://lynq.build/games</loc></url>
   <url><loc>https://lynq.build/privacy</loc></url>
   <url><loc>https://lynq.build/terms</loc></url>
 </urlset>
