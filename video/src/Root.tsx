@@ -39,6 +39,8 @@ import { LynqNeon } from "./LynqNeon";
 import { LynqElevenPmVO, CodeItTabletVO, LynqSketchVO, CodeItMoonVO, LynqNotesVO, LynqOfferVO, CodeItDay1VO, LynqOffer2VO, LynqNeonVO, LynqBuiltVO, CodeItEp1VO, LynqDeskSitesVO, CodeItMonsterVO, LynqNinePmVO, CodeItFixVO, LynqDeskMenuVO, LynqPdfSpinVO, LynqLine7VO, CodeItRunButtonVO, LynqDetailVO, LynqSixWeeksVO, LynqFormVO } from "./Voiced";
 import { LynqNotes } from "./LynqNotes";
 import { LynqGoogle, LynqMissed, LynqQuote, LynqReviews, LynqPhone, LynqLink, LynqSpeed, yoDur, LynqQuote3, LynqReviews3, LynqPhone3, LynqLink3, LynqSpeed3 } from "./LynqWeek2";
+import { RealKingsbridge, RealCodeItGame, REAL_KB_DUR, REAL_CI_DUR } from "./Real";
+import { GFIX, GFixReviews, GFixHours, GFixBook, GFixPhotos, GFixReviewsPlain, GFixHoursPlain, GFixBookPlain, GFixPhotosPlain } from "./GCheck";
 import { CodeItRoar, CodeItQ2, CodeItMom, CodeItBug, CodeItSchool, CodeItScore, CodeItSleep2, w2dur, CodeItBug3, CodeItSchool3, CodeItScore3, CodeItSleep3b } from "./CodeIt3DWeek";
 import { CodeItDinner, CodeItLessons, CodeItQuiz, CodeItTablet, CodeItToys, CodeItMoon, CodeItDay1, CodeItFridge } from "./CodeItReels";
 import { CLIENT_COVERS, ClientCover, HL2, HlCover2 } from "./LynqHighlights";
@@ -129,6 +131,16 @@ export const Root: React.FC = () => (
     {C("w2-codeit-school", CodeItSchool, w2dur("school"))}
     {C("w2-codeit-score", CodeItScore, w2dur("score"))}
     {C("w2-codeit-sleep", CodeItSleep2, w2dur("sleep2", 2.6))}
+    {C("real-lynq-kingsbridge", RealKingsbridge, REAL_KB_DUR)}
+    {C("real-codeit-game", RealCodeItGame, REAL_CI_DUR)}
+    {C("gfix-reviews", GFixReviews, GFIX.reviews.dur)}
+    {C("gfix-hours", GFixHours, GFIX.hours.dur)}
+    {C("gfix-book", GFixBook, GFIX.book.dur)}
+    {C("gfix-photos", GFixPhotos, GFIX.photos.dur)}
+    {C("gfix-reviews-plain", GFixReviewsPlain, GFIX.reviews.dur)}
+    {C("gfix-hours-plain", GFixHoursPlain, GFIX.hours.dur)}
+    {C("gfix-book-plain", GFixBookPlain, GFIX.book.dur)}
+    {C("gfix-photos-plain", GFixPhotosPlain, GFIX.photos.dur)}
     {C("w3-lynq-quote", LynqQuote3, yoDur("quote", true))}
     {C("w3-lynq-reviews", LynqReviews3, yoDur("reviews", true))}
     {C("w3-lynq-phone", LynqPhone3, yoDur("phone", true))}
