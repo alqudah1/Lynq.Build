@@ -65,7 +65,7 @@ Migrations were generated via `drizzle-kit generate` and applied via `neon()`'s 
 
 **Development providers (email/SMS/WhatsApp)** — `dev_email`/`dev_sms`/`dev_whatsapp`: always "verify," log the send to the server console, and return a synthetic `providerMessageId` with `capabilities.supportsDeliveryEvents: false` — so a message sent through them can reach `"sent"` and no further; it is **never** marked `"delivered"`, since no real delivery evidence exists. `dev_email` additionally accepts a synthetic inbound-test payload shape, purely so the inbound pipeline is exercisable end-to-end without a real vendor.
 
-**Twilio SMS / WhatsApp Cloud API** — architected for (the `integration_provider` enum has the values, `ProviderAdapter` is channel-agnostic) but not implemented — `resolveProviderAdapter` throws a clear `ProviderNotImplementedError` rather than silently falling back to a dev provider under a real-sounding name.
+**Twilio SMS** — adapter implemented in `providers/twilio.ts` and tested against a fake `fetch` only; no live account has sent through it. See `MODULE_16_INTEGRATION_ADAPTERS.md`. **WhatsApp Cloud API** — architected for but not implemented; `resolveProviderAdapter` throws a clear `ProviderNotImplementedError`.
 
 ## Conversation model
 

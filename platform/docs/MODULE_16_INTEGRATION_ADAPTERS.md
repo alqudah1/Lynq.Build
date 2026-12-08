@@ -21,7 +21,7 @@ export interface ProviderAdapter {
 }
 ```
 
-Every method returns one of a small number of closed, bounded shapes (`SendMessageResult`, `NormalizedInboundEvent`, `NormalizedDeliveryEvent`, etc.) — no arbitrary provider SDK response object, webhook payload, or error object ever crosses into domain logic (`messages.ts`, `webhooks.ts`) unnormalized. `providers/registry.ts` is an in-code, typed map (`Record<IntegrationProvider, ProviderAdapter>`) — the same "no dynamic require/import, no data-driven dispatch" discipline Module 14's task handler registry and Marketing OS's audience filter registry already established. Resolving an unimplemented provider (`twilio`, `whatsapp_cloud_api`) throws a clear `ProviderNotImplementedError` — never a silent fallback to a differently-named provider.
+Every method returns one of a small number of closed, bounded shapes (`SendMessageResult`, `NormalizedInboundEvent`, `NormalizedDeliveryEvent`, etc.) — no arbitrary provider SDK response object, webhook payload, or error object ever crosses into domain logic (`messages.ts`, `webhooks.ts`) unnormalized. `providers/registry.ts` is an in-code, typed map (`Record<IntegrationProvider, ProviderAdapter>`) — the same "no dynamic require/import, no data-driven dispatch" discipline Module 14's task handler registry and Marketing OS's audience filter registry already established. Resolving an unimplemented provider (`whatsapp_cloud_api`) throws a clear `ProviderNotImplementedError` — never a silent fallback to a differently-named provider.
 
 ## `SendMessageResult.outcome` — the three-way contract that makes uncertainty explicit
 
@@ -75,3 +75,11 @@ Module 14's shared `resolveReportArtifactTaskState` helper only ever looks for a
 `communications.send`'s `approvalRequired: false` is deliberate, not an oversight: the underlying `queueMessageForSend` service function already refuses an unapproved message (`MessageNotApprovedError`) — enabling Tool Runtime's OWN approval gate on top would create a second, redundant approval system for the exact same action. Every tool implementation resolves the calling execution's `ownerUserId` (`resolveExecutionById`) and uses it as the human authority for the underlying Communications OS call — the identical "agent acts through the launching human's own authority" pattern Sales/Marketing OS's own tool-adjacent code already establishes, not a new agent-specific bypass.
 
 A workflow reaches these tools through the Workflow Engine's already-generic `tool_invocation` node (`{agentId, toolKey}` configuration) — no engine change was needed, proving the node type genuinely supports an arbitrary new tool category, not just the three Module 8 shipped with.
+
+## Twilio SMS (added for missed-call text-back)
+
+`providers/twilio.ts` is a real adapter: `verifyConnection` reads the account endpoint, `sendMessage` posts a form-encoded message with basic auth (Account SID as `externalAccountId`, Auth Token as the secret, the Twilio number as `senderReference`), inbound replies and status callbacks are normalized from Twilio's form fields, and `verifyTwilioWebhookSignature` checks `X-Twilio-Signature` (HMAC-SHA1 over URL plus sorted fields). A 5xx, a 429 or a network failure is `uncertain`, never assumed sent.
+
+`missed-call.ts` holds the missed-call decision with no database or provider in it: who gets a text, the wording (business name and STOP are always present), one text per caller per six hours, no text to hidden numbers or opted-out callers, and the TwiML spoken to the caller.
+
+**Not verified against a live account.** Every test runs against a fake `fetch`. Still to build before a client can use it: the voice webhook route that receives the forwarded call and records the text through the message lifecycle, the Twilio branch in the webhook ingestion route (it currently parses JSON only), per-connection settings for wording and booking link, and one real call on a real number.
