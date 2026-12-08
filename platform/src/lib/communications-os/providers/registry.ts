@@ -4,6 +4,7 @@ import { devEmailProvider } from "./dev-email";
 import { devSmsProvider } from "./dev-sms";
 import { devWhatsAppProvider } from "./dev-whatsapp";
 import { resendProvider } from "./resend";
+import { twilioProvider } from "./twilio";
 
 /**
  * In-code, typed registry — the identical "no dynamic require/import,
@@ -17,14 +18,13 @@ const PROVIDERS: Record<IntegrationProvider, ProviderAdapter> = {
   dev_email: devEmailProvider,
   dev_sms: devSmsProvider,
   dev_whatsapp: devWhatsAppProvider,
-  // Twilio SMS and the WhatsApp Cloud API are architected for (the
-  // `integration_provider` enum already has room, `ProviderAdapter` is
-  // channel-agnostic) but not implemented in this module — no credential
-  // exists to verify a real implementation against, and the spec is
-  // explicit: "do not fabricate Twilio/Meta production success without
-  // credentials." Resolving either key below throws clearly rather than
-  // silently falling back to a dev provider under a real-sounding name.
-  twilio: undefined as unknown as ProviderAdapter,
+  // Twilio SMS is implemented but has only been run against a fake
+  // `fetch`; no live account has sent through it yet.
+  twilio: twilioProvider,
+  // The WhatsApp Cloud API is architected for (the `integration_provider`
+  // enum already has room, `ProviderAdapter` is channel-agnostic) but not
+  // implemented. Resolving it throws clearly rather than silently falling
+  // back to a dev provider under a real-sounding name.
   whatsapp_cloud_api: undefined as unknown as ProviderAdapter,
 };
 
