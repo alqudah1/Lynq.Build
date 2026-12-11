@@ -41,6 +41,7 @@ import { LynqNotes } from "./LynqNotes";
 import { LynqGoogle, LynqMissed, LynqQuote, LynqReviews, LynqPhone, LynqLink, LynqSpeed, yoDur, LynqQuote3, LynqReviews3, LynqPhone3, LynqLink3, LynqSpeed3 } from "./LynqWeek2";
 import { RealKingsbridge, RealCodeItGame, REAL_KB_DUR, REAL_CI_DUR } from "./Real";
 import { GFIX, GFixReviews, GFixHours, GFixBook, GFixPhotos, GFixReviewsPlain, GFixHoursPlain, GFixBookPlain, GFixPhotosPlain } from "./GCheck";
+import { MISS, missDur, MissBarber, MissPlumber, MissRestaurant, MissMechanic, MissQr, MissReview } from "./Miss";
 import { CodeItRoar, CodeItQ2, CodeItMom, CodeItBug, CodeItSchool, CodeItScore, CodeItSleep2, w2dur, CodeItBug3, CodeItSchool3, CodeItScore3, CodeItSleep3b } from "./CodeIt3DWeek";
 import { CodeItDinner, CodeItLessons, CodeItQuiz, CodeItTablet, CodeItToys, CodeItMoon, CodeItDay1, CodeItFridge } from "./CodeItReels";
 import { CLIENT_COVERS, ClientCover, HL2, HlCover2 } from "./LynqHighlights";
@@ -141,6 +142,12 @@ export const Root: React.FC = () => (
     {C("gfix-hours-plain", GFixHoursPlain, GFIX.hours.dur)}
     {C("gfix-book-plain", GFixBookPlain, GFIX.book.dur)}
     {C("gfix-photos-plain", GFixPhotosPlain, GFIX.photos.dur)}
+    {C("miss-barber", MissBarber, missDur(MISS.barber))}
+    {C("miss-plumber", MissPlumber, missDur(MISS.plumber))}
+    {C("miss-restaurant", MissRestaurant, missDur(MISS.restaurant))}
+    {C("miss-mechanic", MissMechanic, missDur(MISS.mechanic))}
+    {C("miss-qr", MissQr, missDur(MISS.qr))}
+    {C("miss-review", MissReview, missDur(MISS.review))}
     {C("w3-lynq-quote", LynqQuote3, yoDur("quote", true))}
     {C("w3-lynq-reviews", LynqReviews3, yoDur("reviews", true))}
     {C("w3-lynq-phone", LynqPhone3, yoDur("phone", true))}
