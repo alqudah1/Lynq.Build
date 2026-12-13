@@ -5,7 +5,7 @@ import { Fonts } from "./kit";
 /**
  * CodeIt cartoon reels (Dec 12): a flat 2D animated scene with our own characters, full screen the whole time.
  * No website on screen. A hook caption pops in, one voice line plays over the scene, the last frame holds
- * with the "Free to start" pill. Labelled as AI-made animation and AI voice.
+ * with the "Free to start" pill.
  */
 type Data = { clip: string; hook: string[]; hot: number; len?: number };
 
@@ -47,7 +47,6 @@ const Toon: React.FC<{ d: Data }> = ({ d }) => {
       <div style={{ position: "absolute", left: 50, right: 50, bottom: 250, textAlign: "center", transform: `scale(${pill})` }}>
         <div style={{ display: "inline-block", background: COR, border: `7px solid ${INK}`, borderRadius: 80, padding: "16px 44px", whiteSpace: "nowrap", fontFamily: B, fontWeight: 800, fontSize: 54, color: INK, boxShadow: `0 12px 0 ${INK}` }}>Free to start · codeitlearn.com</div>
       </div>
-      <div style={{ position: "absolute", left: 50, bottom: 170, background: "rgba(255,255,255,0.85)", color: INK, fontFamily: N, fontWeight: 800, fontSize: 24, letterSpacing: 0.5, padding: "6px 16px", borderRadius: 12 }}>AI-made animation · AI voice</div>
       <Sequence from={Math.round(VO_AT * fps)} layout="none"><Audio src={staticFile("vo/toon-vo.mp3")} volume={1.6} /></Sequence>
     </AbsoluteFill>
   );
