@@ -41,6 +41,8 @@ import { LynqNotes } from "./LynqNotes";
 import { LynqGoogle, LynqMissed, LynqQuote, LynqReviews, LynqPhone, LynqLink, LynqSpeed, yoDur, LynqQuote3, LynqReviews3, LynqPhone3, LynqLink3, LynqSpeed3 } from "./LynqWeek2";
 import { RealKingsbridge, RealCodeItGame, REAL_KB_DUR, REAL_CI_DUR } from "./Real";
 import { GFIX, GFixReviews, GFixHours, GFixBook, GFixPhotos, GFixReviewsPlain, GFixHoursPlain, GFixBookPlain, GFixPhotosPlain } from "./GCheck";
+import { TOON_DUR, ToonFamily, ToonTeacher, ToonLesson, ToonBuilt } from "./Toon";
+import { KidIdeas } from "./KidIdeas";
 import { KID, kidDur, KidFun, KidStuck, KidParent, KidTeacher } from "./Kid";
 import { MISS, missDur, MissBarber, MissPlumber, MissRestaurant, MissMechanic, MissQr, MissReview } from "./Miss";
 import { CodeItRoar, CodeItQ2, CodeItMom, CodeItBug, CodeItSchool, CodeItScore, CodeItSleep2, w2dur, CodeItBug3, CodeItSchool3, CodeItScore3, CodeItSleep3b } from "./CodeIt3DWeek";
@@ -143,6 +145,10 @@ export const Root: React.FC = () => (
     {C("gfix-hours-plain", GFixHoursPlain, GFIX.hours.dur)}
     {C("gfix-book-plain", GFixBookPlain, GFIX.book.dur)}
     {C("gfix-photos-plain", GFixPhotosPlain, GFIX.photos.dur)}
+    {C("toon-family", ToonFamily, TOON_DUR)}
+    {C("toon-teacher", ToonTeacher, TOON_DUR)}
+    {C("toon-lesson", ToonLesson, TOON_DUR)}
+    {C("toon-built", ToonBuilt, TOON_DUR)}
     {C("kid-fun", KidFun, kidDur(KID.fun))}
     {C("kid-stuck", KidStuck, kidDur(KID.stuck))}
     {C("kid-parent", KidParent, kidDur(KID.parent))}
@@ -162,6 +168,7 @@ export const Root: React.FC = () => (
     {C("w3-codeit-school", CodeItSchool3, w2dur("school3"))}
     {C("w3-codeit-score", CodeItScore3, w2dur("score3"))}
     {C("w3-codeit-sleep", CodeItSleep3b, w2dur("sleep3", 2.6))}
+    <Composition id="codeit-ideas" component={KidIdeas} durationInFrames={1} fps={30} width={1540} height={2330} />
     <Composition id="codeit-pic-loose" component={PostMonsterLoose} durationInFrames={1} fps={30} width={1080} height={1350} />
     <Composition id="lynq-pic-dish" component={LynqPicDish} durationInFrames={1} fps={30} width={1080} height={1350} />
     <Composition id="lynq-pic-menu" component={LynqDeskPicMenu} durationInFrames={1} fps={30} width={1080} height={1350} />
